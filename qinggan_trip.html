@@ -675,7 +675,7 @@ const tripData = [
       { name: "西宁还车", desc: "机场还车，办理登机" }
     ],
     foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
-    marker: [37.60, 102.80],
+    marker: [37.20, 102.60],
     dayClass: "day-return",
     extraMarkers: null
   }
@@ -771,29 +771,17 @@ tripData.forEach((day, index) => {
   }
 });
 
-// D1/D8 箭头指向西宁
+// D1/D8 虚线连接西宁
 const xining = [36.62, 101.77];
 
-// D1 起点（东南方）→ 西宁（橙色箭头）
+// D1 起点（东南方）→ 西宁（橙色虚线）
 L.polyline([[35.60, 102.80], xining], {
-  color: '#f39c12', weight: 2.5, opacity: 0.7, dashArray: '6,4'
-}).addTo(markerGroup);
-L.marker([36.00, 102.40], {
-  icon: L.divIcon({
-    className: '', iconSize: [14, 14], iconAnchor: [7, 7],
-    html: `<div style="color:#f39c12;font-size:14px;font-weight:700;opacity:0.8;transform:rotate(-45deg);">▲</div>`
-  })
+  color: '#f39c12', weight: 2.5, opacity: 0.6, dashArray: '6,4'
 }).addTo(markerGroup);
 
-// D8 终点（东北方）→ 西宁（蓝色箭头）
-L.polyline([[37.60, 102.80], xining], {
-  color: '#3498db', weight: 2.5, opacity: 0.7, dashArray: '6,4'
-}).addTo(markerGroup);
-L.marker([37.20, 102.30], {
-  icon: L.divIcon({
-    className: '', iconSize: [14, 14], iconAnchor: [7, 7],
-    html: `<div style="color:#3498db;font-size:14px;font-weight:700;opacity:0.8;transform:rotate(-135deg);">▲</div>`
-  })
+// D8 终点（东南方）→ 西宁（蓝色虚线）
+L.polyline([[37.20, 102.60], xining], {
+  color: '#3498db', weight: 2.5, opacity: 0.6, dashArray: '6,4'
 }).addTo(markerGroup);
 
 // 西宁中心点标记
