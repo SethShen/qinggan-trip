@@ -443,7 +443,7 @@ const tripData = [
       }
     ],
     hotel: "汉庭优佳酒店(西宁唐道万达广场店)",
-    marker: [36.62, 101.77],
+    marker: [36.68, 101.85],
     dayClass: "day-start"
   },
   {
@@ -726,7 +726,7 @@ const allRouteCoords = [
   [39.77, 98.29],   // 嘉峪关
   [38.93, 100.45],  // 张掖
   [37.45, 101.62],  // 门源
-  [36.50, 101.65],  // 西宁（返程到达）
+  [36.62, 101.77],  // 西宁（环线闭合）
 ];
 
 const outboundCoords = allRouteCoords.slice(0, 7);
@@ -770,6 +770,40 @@ tripData.forEach((day, index) => {
     });
   }
 });
+
+// D1/D8 箭头指向西宁
+const xining = [36.62, 101.77];
+const arrowStyle = (color) => `color:${color};font-size:11px;font-weight:700;opacity:0.7;`;
+
+// D1 起点 → 西宁（橙色箭头）
+L.polyline([[36.68, 101.85], xining], {
+  color: '#f39c12', weight: 2, opacity: 0.6, dashArray: '4,4'
+}).addTo(markerGroup);
+L.marker([36.655, 101.82], {
+  icon: L.divIcon({
+    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
+    html: `<div style="${arrowStyle('#f39c12')}">▼</div>`
+  })
+}).addTo(markerGroup);
+
+// D8 终点 → 西宁（蓝色箭头）
+L.polyline([[36.50, 101.65], xining], {
+  color: '#3498db', weight: 2, opacity: 0.6, dashArray: '4,4'
+}).addTo(markerGroup);
+L.marker([36.555, 101.68], {
+  icon: L.divIcon({
+    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
+    html: `<div style="${arrowStyle('#3498db')}">▲</div>`
+  })
+}).addTo(markerGroup);
+
+// 西宁中心点标记
+L.marker(xining, {
+  icon: L.divIcon({
+    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
+    html: `<div style="width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>`
+  })
+}).addTo(markerGroup).bindTooltip('西宁', { direction: 'top', offset: [0, -8], className: 'custom-tooltip' });
 
 // ==================== PANEL ====================
 let currentDay = -1;
