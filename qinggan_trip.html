@@ -443,7 +443,7 @@ const tripData = [
       }
     ],
     hotel: "汉庭优佳酒店(西宁唐道万达广场店)",
-    marker: [36.68, 101.85],
+    marker: [35.80, 101.77],
     dayClass: "day-start"
   },
   {
@@ -675,7 +675,7 @@ const tripData = [
       { name: "西宁还车", desc: "机场还车，办理登机" }
     ],
     foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
-    marker: [36.50, 101.65],
+    marker: [37.45, 101.77],
     dayClass: "day-return",
     extraMarkers: null
   }
@@ -773,37 +773,36 @@ tripData.forEach((day, index) => {
 
 // D1/D8 箭头指向西宁
 const xining = [36.62, 101.77];
-const arrowStyle = (color) => `color:${color};font-size:11px;font-weight:700;opacity:0.7;`;
 
-// D1 起点 → 西宁（橙色箭头）
-L.polyline([[36.68, 101.85], xining], {
-  color: '#f39c12', weight: 2, opacity: 0.6, dashArray: '4,4'
+// D1 起点（下方）→ 西宁（橙色箭头向上）
+L.polyline([[35.80, 101.77], xining], {
+  color: '#f39c12', weight: 2.5, opacity: 0.7, dashArray: '6,4'
 }).addTo(markerGroup);
-L.marker([36.655, 101.82], {
+L.marker([36.15, 101.77], {
   icon: L.divIcon({
-    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
-    html: `<div style="${arrowStyle('#f39c12')}">▼</div>`
+    className: '', iconSize: [14, 14], iconAnchor: [7, 7],
+    html: `<div style="color:#f39c12;font-size:14px;font-weight:700;opacity:0.8;">▲</div>`
   })
 }).addTo(markerGroup);
 
-// D8 终点 → 西宁（蓝色箭头）
-L.polyline([[36.50, 101.65], xining], {
-  color: '#3498db', weight: 2, opacity: 0.6, dashArray: '4,4'
+// D8 终点（上方）→ 西宁（蓝色箭头向下）
+L.polyline([[37.45, 101.77], xining], {
+  color: '#3498db', weight: 2.5, opacity: 0.7, dashArray: '6,4'
 }).addTo(markerGroup);
-L.marker([36.555, 101.68], {
+L.marker([37.10, 101.77], {
   icon: L.divIcon({
-    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
-    html: `<div style="${arrowStyle('#3498db')}">▲</div>`
+    className: '', iconSize: [14, 14], iconAnchor: [7, 7],
+    html: `<div style="color:#3498db;font-size:14px;font-weight:700;opacity:0.8;">▼</div>`
   })
 }).addTo(markerGroup);
 
 // 西宁中心点标记
 L.marker(xining, {
   icon: L.divIcon({
-    className: '', iconSize: [10, 10], iconAnchor: [5, 5],
-    html: `<div style="width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>`
+    className: '', iconSize: [12, 12], iconAnchor: [6, 6],
+    html: `<div style="width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>`
   })
-}).addTo(markerGroup).bindTooltip('西宁', { direction: 'top', offset: [0, -8], className: 'custom-tooltip' });
+}).addTo(markerGroup).bindTooltip('西宁', { direction: 'right', offset: [8, 0], className: 'custom-tooltip' });
 
 // ==================== PANEL ====================
 let currentDay = -1;
