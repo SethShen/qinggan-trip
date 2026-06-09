@@ -676,7 +676,7 @@ const tripData = [
       { name: "西宁还车", desc: "机场还车，办理登机" }
     ],
     foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
-    marker: [36.55, 101.72],
+    marker: [36.50, 101.65],
     dayClass: "day-return",
     extraMarkers: null
   }
@@ -727,7 +727,7 @@ const allRouteCoords = [
   [39.77, 98.29],   // 嘉峪关
   [38.93, 100.45],  // 张掖
   [37.45, 101.62],  // 门源
-  [36.55, 101.72],  // 西宁（返程到达）
+  [36.50, 101.65],  // 西宁（返程到达）
 ];
 
 const outboundCoords = allRouteCoords.slice(0, 7);
@@ -749,7 +749,7 @@ tripData.forEach((day, index) => {
   const [lat, lon] = day.marker;
   const icon = L.divIcon({
     className: '',
-    html: `<div class="custom-marker ${day.dayClass}">${day.day === 1 ? '西宁' : 'D'+day.day}</div>`,
+    html: `<div class="custom-marker ${day.dayClass}">D${day.day}</div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18]
   });
@@ -910,7 +910,7 @@ function updateDayNav() {
   let html = '';
   tripData.forEach((day, i) => {
     const active = i === currentDay ? ' active' : '';
-    const label = day.day === 1 ? '西宁' : 'D' + day.day;
+    const label = 'D' + day.day;
     html += `<button class="day-nav-btn${active}" onclick="openPanel(${i})">${label}</button>`;
   });
   nav.innerHTML = html;
