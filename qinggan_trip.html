@@ -290,7 +290,7 @@ body {
 .custom-marker.day-outbound { background: #e74c3c; }
 .custom-marker.day-return { background: #3498db; }
 .custom-marker.day-stay { background: #f39c12; color: #fff; }
-.custom-marker.day-start { background: #f39c12; color: #fff; width: 42px; height: 42px; font-size: 16px; }
+.custom-marker.day-start { background: #f39c12; color: #fff; }
 
 /* ========== Map Legend ========== */
 .map-legend {
@@ -676,7 +676,7 @@ const tripData = [
       { name: "西宁还车", desc: "机场还车，办理登机" }
     ],
     foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
-    marker: [36.58, 101.70],
+    marker: [36.55, 101.72],
     dayClass: "day-return",
     extraMarkers: null
   }
@@ -750,8 +750,8 @@ tripData.forEach((day, index) => {
   const icon = L.divIcon({
     className: '',
     html: `<div class="custom-marker ${day.dayClass}">${day.day === 1 ? '西宁' : 'D'+day.day}</div>`,
-    iconSize: day.dayClass === 'day-start' ? [42, 42] : [36, 36],
-    iconAnchor: day.dayClass === 'day-start' ? [21, 21] : [18, 18]
+    iconSize: [36, 36],
+    iconAnchor: [18, 18]
   });
   const marker = L.marker([lat, lon], { icon }).addTo(markerGroup);
   marker._dayIndex = index;
