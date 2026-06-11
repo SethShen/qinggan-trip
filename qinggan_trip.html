@@ -630,11 +630,52 @@ const tripData = [
     duration: "全天",
     summary: "敦煌深度游玩，感受丝路文化",
     spots: [
-      { name: "莫高窟", desc: "世界文化遗产，千年佛教艺术宝库" },
-      { name: "鸣沙山月牙泉", desc: "沙漠奇观，沙山环抱一湾清泉" },
-      { name: "沙洲夜市", desc: "敦煌最热闹的美食夜市" }
+      {
+        name: "莫高窟",
+        desc: "门票238/人。两场数字电影+讲解员带领随机讲解8个洞窟+参观9号洞窟（国内第五大佛像，室内第一）。深刻感受到沙漠中历史的厚重，通过莫高窟得以一窥丝绸之路在古代之繁荣。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/e13a9bfe4d789577755d0de97ea83c6e/20260612-f61261131b753159d67502e2-6QF9SUrgjgO9KMKM5AHuPX.jpg",
+          "https://track-record-file-base.amap.com/0e1efec714d4e9707c333fb1af973474/20260612-f61261131b753159d67502e2-9v39BccwCYi8V7flgzI5D9.jpg"
+        ]
+      },
+      {
+        name: "鸣沙山月牙泉",
+        desc: "门票110/人。爬鸣沙山看日落，赏月牙泉，还有直升飞机、越野车、骑骆驼、滑沙等项目。沙子确实好玩，没体验过沙漠的人初见就是有趣。滑沙40元不好玩，速度根本起不来。",
+        photos: [
+          "https://track-record-file-base.amap.com/339b37792993fbcb060f52f524b09d92/20260612-f61261131b753159d67502e2-ANJpvJo4Vqy9xlUA69vlRS.jpg",
+          "https://track-record-file-base.amap.com/c30bb92474918ca9c354ddc2d981a524/20260612-f61261131b753159d67502e2-5zU1icBkrqs6koQNUEoLK7.jpg",
+          "https://track-record-file-base.amap.com/feeace6b159a6a9103b982d7cefd186e/20260612-f61261131b753159d67502e2-8K6w359xmhl6rIPuLbUtGy.jpg"
+        ]
+      },
+      { name: "沙洲夜市", desc: "标准商业气息加持的旅游特供景点，不过吃的大部分都是西北特色。冰箱贴很便宜，十元3个，好评。" }
     ],
-    foods: ["敦煌烤全羊", "驴肉黄面", "杏皮水", "李广杏", "泡儿油糕"],
+    foodDetails: [
+      {
+        name: "老字号江海早餐店",
+        desc: "小笼包12，肉夹馍10。小笼包能吃出来是手工包的，肉挺多。肉夹馍皮脆，肉多汁，配合沙葱一口下去香而不腻。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/62a058f71df80e9145078c7e9de8999f/20260612-f61261131b753159d67502e2-9lVqaolQ3Qb9H0fboym34T.jpg",
+          "https://track-record-file-base.amap.com/5bc1fec90d49b10a61485386e452944e/20260612-f61261131b753159d67502e2-8ypgJUqjD908Ds4WEdDGRW.jpg",
+          "https://track-record-file-base.amap.com/6f0ef83d30b84587661eb24ec2db96ae/20260612-f61261131b753159d67502e2-8pZmVlKXPEc6WZkKH6O9XV.jpg"
+        ]
+      },
+      {
+        name: "沙洲夜市（D4晚）",
+        desc: "网红漠北烤鱼，味道还行，略咸，48一条小贵。杏皮茶12一杯，甜度适中，不错。",
+        photos: [
+          "https://track-record-file-base.amap.com/98eff3554b20b5b07ec52db0eec6b529/20260609-f61261131b753159d67502e2-74yuRElq6IuA0IFgqJbhZs.jpg",
+          "https://track-record-file-base.amap.com/edd2fce4eecd71b78cb11c45f38cf965/20260609-f61261131b753159d67502e2-AnuSL5vmQ2s6JdOYNq0i5J.jpg"
+        ]
+      },
+      {
+        name: "老周烧烤店",
+        desc: "看沙子回来已经10点半了，酒店周边居民区附近的烧烤店。半斤羊排35，羊肉小串2元/串，牛肉小串3元/串，两人吃了75。烤的水平一般，但肉好吃。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/d6f6aaac2b72dd1748d773af2cdddc17/20260612-f61261131b753159d67502e2-6a3UdjqyHkY6bMmV6mdVvS.jpg",
+          "https://track-record-file-base.amap.com/2539a40cf71eaa081f4a3b4e9c50a01a/20260612-f61261131b753159d67502e2-4DWETJ9bHKVA4Vaz7a3zpr.jpg"
+        ]
+      }
+    ],
     marker: [40.14, 94.66],
     dayClass: "day-stay"
   },
@@ -646,11 +687,34 @@ const tripData = [
     duration: "约7小时",
     summary: "开始东返，沿河西走廊向东",
     spots: [
-      { name: "嘉峪关", desc: "天下第一雄关，明长城西端起点" },
-      { name: "张掖七彩丹霞", desc: "色彩斑斓的丹霞地貌" },
-      { name: "冰沟丹霞", desc: "形状各异的丹霞石柱" }
+      {
+        name: "张掖七彩丹霞",
+        desc: "门票110/人含景交车。包含四个点的丹霞地貌，一路可以自行下车游览再上车前往下一站。七彩二字没有夸张，四个站中2和4更好看，但4人超级多。记得带水，景区里没有水卖。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/632c09b7a2e7b0b030c588d81cfc49ed/20260612-f61261131b753159d67502e2-3KkWU68gWqY8nvUHzfimpU.jpg",
+          "https://track-record-file-base.amap.com/d9726f8266c6c0a66d3234c4e0d5df0b/20260612-f61261131b753159d67502e2-7Cu56JNi29J6TVLToY8AVN.jpg",
+          "https://track-record-file-base.amap.com/cfd7be13791df6b47d62f3ccd41d4178/20260612-f61261131b753159d67502e2-64vkE4erUG0AtEO30Hm8cE.jpg"
+        ]
+      }
     ],
-    foods: ["嘉峪关烤肉", "张掖搓鱼面", "炒拨拉"],
+    foodDetails: [
+      {
+        name: "小木屋私房菜(迎宾东路泰和大酒店店)",
+        desc: "路上堵车到嘉峪关市已经是14点。宫保鸡丁偏甜口配合花椒但好吃，麻婆豆腐没有太辣下饭，蛋花汤正常。三个菜71还吃的舒服。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/fd068426fedc96d83801ef07a0ff6393/20260612-f61261131b753159d67502e2-1xIQSddH2Al6BVcecIjFRO.jpg",
+          "https://track-record-file-base.amap.com/830fee03e4e9162f14373b896bd892d3/20260612-f61261131b753159d67502e2-8gqr55lrn3rAamo54sfiDy.jpg"
+        ]
+      },
+      {
+        name: "盈升麻辣烫(西辰尚品店)",
+        desc: "点了牛肉米线14和肉馅汤饺13。米线几片牛肉青菜，半天才端出来没感受到锅气。饺子是预制的，和思念一个味。评价：拉完了。",
+        photos: [
+          "https://track-record-file-base.amap.com/59799d705e9f4340853b343469e493fe/20260612-f61261131b753159d67502e2-9pzixT3KOxg72fIFLIcRIx.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭酒店(张掖市政府店)",
     marker: [39.77, 98.29],
     dayClass: "day-return",
     extraMarkers: [[38.93, 100.45, "张掖"]]
