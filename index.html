@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>青甘大环线 · 8天7晚自驾之旅</title>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+/* ========== Reset & Base ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ========== Header ========== */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e8ecf1;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #2c3e50;
+}
+.header-divider { width: 1px; height: 30px; background: #e8ecf1; }
+.header-info { display: flex; gap: 20px; font-size: 13px; color: #7f8c8d; }
+.header-info span { display: flex; align-items: center; gap: 6px; }
+.header-info i { color: #e74c3c; font-size: 14px; }
+.header-right { display: flex; gap: 10px; }
+.day-nav-btn {
+  background: #f8f9fa;
+  border: 1px solid #e8ecf1;
+  color: #7f8c8d;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.day-nav-btn:hover { background: #e8ecf1; color: #333; border-color: #e74c3c; }
+.day-nav-btn.active { background: #e74c3c; color: #fff; border-color: #e74c3c; }
+
+/* ========== Main Layout ========== */
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========== Map Area ========== */
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ========== Day Panel ========== */
+.day-panel {
+  position: absolute;
+  top: 0; right: 0;
+  width: 460px;
+  height: 100%;
+  background: #fff;
+  border-left: 1px solid #e8ecf1;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: -8px 0 40px rgba(0,0,0,0.1);
+}
+.day-panel.open { transform: translateX(0); }
+
+.panel-header {
+  background: #fff;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e8ecf1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.panel-day-badge {
+  background: #e74c3c;
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.panel-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: #f8f9fa;
+  border: 1px solid #e8ecf1;
+  color: #7f8c8d;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.panel-close:hover { background: #e8ecf1; color: #333; }
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+.panel-body::-webkit-scrollbar { width: 6px; }
+.panel-body::-webkit-scrollbar-track { background: transparent; }
+.panel-body::-webkit-scrollbar-thumb { background: #d0d7de; border-radius: 3px; }
+
+/* Panel sections */
+.panel-section {
+  margin-bottom: 24px;
+}
+.panel-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-section-title i { color: #e74c3c; font-size: 15px; }
+
+.route-info {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e8ecf1;
+}
+.route-info .route-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+.route-info .route-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+.route-info .route-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* Scenic spots with photos */
+.spot-list { display: flex; flex-direction: column; gap: 10px; }
+.spot-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e8ecf1;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.spot-card:hover { border-color: #e74c3c55; }
+.spot-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+.spot-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: #e74c3c15;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.spot-icon i { color: #e74c3c; }
+.spot-name { font-weight: 600; font-size: 14px; color: #2c3e50; }
+.spot-desc { font-size: 12px; color: #7f8c8d; margin-top: 2px; }
+.spot-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 14px 14px 14px;
+}
+.spot-photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.spot-photos img:hover { transform: scale(1.05); }
+
+/* Food section */
+.food-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.food-tag {
+  background: #fff7e6;
+  border: 1px solid #ffe0a3;
+  color: #d48806;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Panel footer */
+.panel-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e8ecf1;
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+}
+.panel-footer button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e8ecf1;
+  background: #f8f9fa;
+  color: #333;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.panel-footer button:hover { background: #e8ecf1; }
+.panel-footer button.primary {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #fff;
+}
+.panel-footer button.primary:hover { background: #c0392b; }
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.visible { opacity: 1; pointer-events: auto; }
+
+/* ========== Custom Leaflet Marker ========== */
+.custom-marker {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.custom-marker:hover { transform: scale(1.2); }
+.custom-marker.day-outbound { background: #e74c3c; }
+.custom-marker.day-return { background: #3498db; }
+.custom-marker.day-stay { background: #f39c12; color: #fff; }
+.custom-marker.day-start { background: #f39c12; color: #fff; }
+
+/* ========== Map Legend ========== */
+.map-legend {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  background: #ffffffee;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  padding: 14px 18px;
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.legend-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; color: #7f8c8d;
+}
+.legend-line {
+  width: 24px; height: 3px;
+  border-radius: 2px;
+}
+.legend-line.outbound { background: #e74c3c; }
+.legend-line.return { background: #3498db; }
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .day-panel { width: 100%; }
+  .header {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .header-left { flex: 1; min-width: 0; gap: 8px; }
+  .header-divider { display: none; }
+  .header-info { display: none; }
+  .header-logo { font-size: 18px; }
+  .header-right {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .header-right::-webkit-scrollbar { display: none; }
+  .day-nav-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .map-legend {
+    bottom: 16px;
+    left: 12px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+  .panel-body { padding: 16px; }
+  .spot-photos { grid-template-columns: repeat(2, 1fr); }
+  .custom-marker { width: 30px; height: 30px; font-size: 12px; border-width: 2px; }
+}
+@media (max-width: 380px) {
+  .header-logo { font-size: 16px; }
+  .day-nav-btn { padding: 5px 10px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">青甘大环线</div>
+    <div class="header-divider"></div>
+    <div class="header-info">
+      <span><i class="fa-solid fa-calendar-days"></i> 6.6 - 6.13</span>
+      <span><i class="fa-solid fa-clock"></i> 8天7晚</span>
+      <span><i class="fa-solid fa-people-arrows"></i> 两人自驾</span>
+      <span><i class="fa-solid fa-car"></i> 落地西宁租车</span>
+    </div>
+  </div>
+  <div class="header-right" id="dayNav"></div>
+</header>
+
+<!-- ========== MAIN ========== -->
+<div class="main-container">
+  <div class="map-wrapper">
+    <div id="map"></div>
+    <div class="map-legend" id="mapLegend">
+      <div class="legend-item"><span class="legend-line outbound"></span> 去程（西行）</div>
+      <div class="legend-item"><span class="legend-line return"></span> 返程（东行）</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#e74c3c;"></span> 景点/停留</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#f39c12;"></span> 起止点</div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closePanel()"></div>
+    <div class="day-panel" id="dayPanel">
+      <div class="panel-header">
+        <div>
+          <span class="panel-day-badge" id="panelDayBadge">D1</span>
+          <span style="color:#7f8c8d; font-size:13px; margin-left:10px;" id="panelDate"></span>
+        </div>
+        <button class="panel-close" onclick="closePanel()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+      <div class="panel-footer">
+        <button onclick="navigateDay(-1)"><i class="fa-solid fa-chevron-left"></i> 上一天</button>
+        <button onclick="navigateDay(1)">下一天 <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// ==================== DATA ====================
+const tripData = [
+  {
+    day: 1, date: "6.6", label: "入青",
+    route: "杭州 → 西宁",
+    type: "start",
+    distance: "~2000km（飞行）",
+    duration: "约3.5小时",
+    summary: "落地休整，西宁租车",
+    spots: [
+      {
+        name: "西宁曹家堡国际机场",
+        desc: "落地西宁租车前往酒店。",
+        photos: [
+          "https://track-record-file-base.amap.com/06d45ceed750d5cb442d309b0b2f0c7c/20260608-f61261131b753159d67502e2-4OyZBHEX8Wu5wQm9NaZ5J4.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "老三样·土菜馆",
+        desc: "65元双人餐，麻婆豆腐和小炒牛肉。但是有一点辣。玉米龙骨汤不错。但是这个价格，又在市中心很可以了。",
+        photos: [
+          "https://track-record-file-base.amap.com/41cb16da29a6a918ca4ca02c9d376043/20260608-f61261131b753159d67502e2-7udVBLbobsY9hJplR7fTIk.jpg",
+          "https://track-record-file-base.amap.com/cb7e1b0e491fbe5bd4658d25a43970d2/20260608-f61261131b753159d67502e2-9KGSUDTxo168pFct3OeGI7.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭优佳酒店(西宁唐道万达广场店)",
+    marker: [35.60, 102.80],
+    dayClass: "day-start"
+  },
+  {
+    day: 2, date: "6.7", label: "向西",
+    route: "西宁 → 青海湖 → 德令哈",
+    type: "outbound",
+    distance: "约500km",
+    duration: "约7小时",
+    summary: "沿青海湖南岸向西，翻越橡皮山",
+    spots: [
+      {
+        name: "黑马河景区",
+        desc: "花费30元/人景交车，打卡青海湖。天不是很蓝，拍出来的照片灰蒙蒙的。",
+        photos: [
+          "https://track-record-file-base.amap.com/a80b53019c1db1eb6b1318fd13e5e3a2/20260608-f61261131b753159d67502e2-7FRJ1uhDQVp6RmNjSYKd95.jpg",
+          "https://track-record-file-base.amap.com/2ea6cd474e20e0911b822c0a676f8fe6/20260608-f61261131b753159d67502e2-9dPHusoBOSc7JaB7du3Vxt.jpg",
+          "https://track-record-file-base.amap.com/e8a7eb858bc5cc2c738efe130c1698e0/20260608-f61261131b753159d67502e2-57A6Ys54QeW8uvSMTO9kYk.jpg",
+          "https://track-record-file-base.amap.com/2126ad002539dbd210f247cd77c3aa59/20260608-f61261131b753159d67502e2-2vDK8sQn0Ek5eUxu8NQ959.jpg",
+          "https://track-record-file-base.amap.com/95e85b3e09f30480c523262e66ae4363/20260608-f61261131b753159d67502e2-8O5pVFG7KK9AFFl0CVdRAE.jpg",
+          "https://track-record-file-base.amap.com/18c6ca7e797cc1c5b30614ecefef1089/20260608-f61261131b753159d67502e2-7h2ButRahBw8sADpAgqKyQ.jpg",
+          "https://track-record-file-base.amap.com/60d7922320e27fcbfe15d2b48b46b33c/20260608-f61261131b753159d67502e2-2bmLuC4eyL57sOQElssGzZ.jpg"
+        ]
+      },
+      {
+        name: "环湖西路（东格尔观景台）",
+        desc: "环湖西路这边景色很好看。到的时候观景台在修没开放，但一路风景绝美。",
+        photos: [
+          "https://track-record-file-base.amap.com/b20cd0163baf65886cdc4d6c3a8ed01c/20260608-f61261131b753159d67502e2-3cHYqvhxrip7Jy1IKbuOqk.jpg",
+          "https://track-record-file-base.amap.com/56fd369b8aa0b8cbd735043d54acbc9c/20260608-f61261131b753159d67502e2-1fSc0Hadqdv8sRseK9WGKc.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "午饭-大盘鸡",
+        desc: "鸡肉有点柴。两个人吃一份大盘鸡也挺饱的。里面的面条比较好吃。景区的关系吧，价格略贵。花费105。",
+        photos: [
+          "https://track-record-file-base.amap.com/2d5b6bf6fab4232a1a398a975f3384aa/20260608-f61261131b753159d67502e2-9RgYzZ2mUyC9ivmzLPsOQF.jpg",
+          "https://track-record-file-base.amap.com/2da488ba575e26ea3c7eae2b16da6d3c/20260608-f61261131b753159d67502e2-18ghtyxxtdW9zUrFtAGsJh.jpg"
+        ]
+      },
+      {
+        name: "查家牦牛退骨肉大骨汤",
+        desc: "99元两斤牦牛肉。一份凉菜。两份酸奶。牦牛肉真的是太顶了。两个人吃撑了，都没吃完。单纯的牛肉味，不腥，好吃！",
+        photos: [
+          "https://track-record-file-base.amap.com/6eb97f946e64c4cf8d81a5a9c628e463/20260608-f61261131b753159d67502e2-8ulE23b5G2i8GHBwoGlohS.jpg",
+          "https://track-record-file-base.amap.com/4c9e7c66a757fb21f632d907d244a0e2/20260608-f61261131b753159d67502e2-AJPcAOvQYFuAE9L8qs55WU.jpg"
+        ]
+      }
+    ],
+    hotel: "星程酒店(德令哈市政府中心广场店) — 华住会旗下，卫生服务都挺好，隔音效果稍微有点差",
+    marker: [36.90, 100.15],
+    dayClass: "day-outbound",
+    extraMarkers: [[37.37, 97.37, "德令哈"]]
+  },
+  {
+    day: 3, date: "6.8", label: "西行",
+    route: "德令哈 → 察尔汗盐湖 → 大柴旦",
+    type: "outbound",
+    distance: "约400km",
+    duration: "约5.5小时",
+    summary: "穿越柴达木盆地，探访盐湖奇观",
+    spots: [
+      {
+        name: "察尔汗盐湖",
+        desc: "青苹果颜色的湖水，映衬阳光和蓝天。怎么拍都出片。",
+        photos: [
+          "https://track-record-file-base.amap.com/0da61743902b0e7551b4318dcb263cf2/20260608-f61261131b753159d67502e2-7r6krnPErxCAx03YPUawLG.jpg",
+          "https://track-record-file-base.amap.com/c0d5ed95373b0fe54d38fbe936332045/20260608-f61261131b753159d67502e2-gaYlCDj42d9mG1wL4LSkU.jpg",
+          "https://track-record-file-base.amap.com/a32c370d5d6a4d2a1abc2f842e1a8a2a/20260608-f61261131b753159d67502e2-4ShXJDNYYSs7WtS16mZmio.jpg"
+        ]
+      },
+      {
+        name: "大柴旦翡翠湖",
+        desc: "各色盐湖+远处雪山，值得一观。可惜最后有点累了，好几个不同颜色的盐湖都没拍照。",
+        photos: [
+          "https://track-record-file-base.amap.com/a132fcaadc9b465a461e1ec6a0838e2e/20260608-f61261131b753159d67502e2-6JvZ6lNX4BQAOOC0haDiqH.jpg",
+          "https://track-record-file-base.amap.com/6e5e4a5e8979846b97a7b5abc95915a7/20260608-f61261131b753159d67502e2-8aMlhVey8f7AGXyhvdpQYa.jpg",
+          "https://track-record-file-base.amap.com/b8112e7c0660caf7aa40ed81b38f6d90/20260608-f61261131b753159d67502e2-9xHXzAnk3QC5eF5ZV60SFb.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "西北特色鲜羊馆",
+        desc: "80元单人餐。手抓羊肉比较淡，主打原汁原味但吃不惯。缸子肉（羊肉汤）很好喝。青稞饼还行，不惊艳但可接受。",
+        photos: [
+          "https://track-record-file-base.amap.com/f04e6438a3dc16845cec48e01a64b72b/20260608-f61261131b753159d67502e2-1UJhc3xAwpQ6pemGjmOeE7.jpg",
+          "https://track-record-file-base.amap.com/a6768d994f1f8f2101ba7ce58e841495/20260608-f61261131b753159d67502e2-9OkhfWyFdh0AVq0FBfHEnu.jpg",
+          "https://track-record-file-base.amap.com/120a1d7739a61ec68d7f1947b6297050/20260608-f61261131b753159d67502e2-1No1vQau20x9xQTfObwYfg.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭酒店(大柴旦店)",
+    marker: [36.92, 95.42],
+    dayClass: "day-outbound",
+    extraMarkers: [[37.85, 95.52, "大柴旦"]]
+  },
+  {
+    day: 4, date: "6.9", label: "抵西线",
+    route: "大柴旦 → 冷湖 → 敦煌",
+    type: "outbound",
+    distance: "约550km",
+    duration: "约7小时",
+    summary: "穿越戈壁无人区，抵达西线终点敦煌",
+    spots: [
+      {
+        name: "冷湖天文观测基地",
+        desc: "去冷湖镇的路上，国道边的景观，从上面望出去，真的是茫茫戈壁。广袤无垠。",
+        photos: [
+          "https://track-record-file-base.amap.com/ca7daa970578d5fa5e7681b55661e91b/20260609-f61261131b753159d67502e2-51HfuPyPFin979jaCkXtvH.jpg",
+          "https://track-record-file-base.amap.com/8dd6a3315fa2dcd7a494e167eb606529/20260609-f61261131b753159d67502e2-9Ip9GHCCqUF8uXqBdUD2UM.jpg",
+          "https://track-record-file-base.amap.com/65431d793e563edbc099101d29d61f04/20260609-f61261131b753159d67502e2-6awCd8JNQ496kZKZb3lcRG.jpg",
+          "https://track-record-file-base.amap.com/3766c806034be330b6184b69fbbc3ccc/20260609-f61261131b753159d67502e2-AgMZIZ7OZwT74uxZ3drkwU.jpg",
+          "https://track-record-file-base.amap.com/c33e20a35330da43d8606acac1aaebaa/20260609-f61261131b753159d67502e2-APlTCI94v6w6ZVi5Akg98Q.jpg",
+          "https://track-record-file-base.amap.com/90f9ef85407aa06bc13ab5f0b635bb2e/20260609-f61261131b753159d67502e2-9dKbYbmAxyPArljHNeEp7d.jpg"
+        ]
+      },
+      {
+        name: "冷湖石油基地遗址",
+        desc: "冷湖前往敦煌的路上。在215国道边看见了。顺路去看了一眼。很大的一个镇。据说以前这里有10万人居住，现在是荒废了。很有年代感，但是需要无人机才拍的好看，我们草草看了一眼，因为太热就撤了。",
+        photos: [
+          "https://track-record-file-base.amap.com/ae2cb785db9d2919e74c83b6c51c3e27/20260609-f61261131b753159d67502e2-21R7djg941y9s7SGmmHJHs.jpg",
+          "https://track-record-file-base.amap.com/4a5592838a0bcd54566afcd5c2185d38/20260609-f61261131b753159d67502e2-3OVp0aOzRWRAR2zrTo7fa5.jpg",
+          "https://track-record-file-base.amap.com/31dbc0a397024e2df890a4767e864d16/20260609-f61261131b753159d67502e2-7Ll5AHFD77285WmvAxug7F.jpg"
+        ]
+      },
+      {
+        name: "阿克塞苏干湖候鸟自然保护区",
+        desc: "也是路上的景点。开车开到湖边，有一扇铁门。人可以进去，简单拍了拍照，整一个苏干湖很长。但是宽度有限，可以一眼望到对面的山。水很清很蓝，还有鸟。我觉得一些景点也不过如此，只不过这里没开发罢了。",
+        photos: [
+          "https://track-record-file-base.amap.com/5a086bd5a5833cf595b6f07aea9bbb95/20260609-f61261131b753159d67502e2-51P9PvzEIC28gCAFzA55fk.jpg",
+          "https://track-record-file-base.amap.com/7af3606c7ac6fa7aab891bfca0ccaeab/20260609-f61261131b753159d67502e2-A3RGnIl0wteA3ys0ZQZwNy.jpg",
+          "https://track-record-file-base.amap.com/ae01ee2b72b13e56efe8c3560ee0627c/20260609-f61261131b753159d67502e2-6jRcaXOWz2i90Es8rnkULT.jpg",
+          "https://track-record-file-base.amap.com/c3feb6fcee9b5cc6f88623e635ad90af/20260609-f61261131b753159d67502e2-sePXPT1i0gAAmRO90Tt1C.jpg"
+        ]
+      },
+      {
+        name: "当金山口",
+        desc: "215国道途经当金山。翻过山基本上就是河西走廊了。垭口的海拔是3600m。路弯，但是视野不错，还是好开的。双车道。",
+        photos: [
+          "https://track-record-file-base.amap.com/3bfd6e8789f7e9f8140bf5a40278d62a/20260609-f61261131b753159d67502e2-2fYMcCwNG1q7RsZ2x0FGBO.jpg",
+          "https://track-record-file-base.amap.com/bbebc4e1f73f5b9f57014b8a3533452a/20260609-f61261131b753159d67502e2-A4BxWRRNYFg740Fz3zj6Lb.jpg",
+          "https://track-record-file-base.amap.com/d4088d5dfae05b2e28cc403577f00629/20260609-f61261131b753159d67502e2-5PIvSYsBy2b8rP2gZcq4QS.jpg",
+          "https://track-record-file-base.amap.com/6ed85e452c96ff22f9a51fabeedf87bd/20260609-f61261131b753159d67502e2-IVywS8szJXAKGCa6npOi8.jpg"
+        ]
+      },
+      {
+        name: "首航敦煌100MW熔盐塔式光热电站",
+        desc: "215国道，从当金山下来。很远就望见一个很亮的点。走近才看到是一个塔式的光柱。搜了才知道是一个发电装置。真的超级亮。在敦煌这种白天紫外线特别强的地方。这个塔的白光依旧十分耀眼。",
+        photos: [
+          "https://track-record-file-base.amap.com/ab44543af5fa850395919d5b64bbd3fc/20260609-f61261131b753159d67502e2-AbvhybMwTxF9O0IxkT7on6.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "香满园家常菜",
+        desc: "冷湖镇上的炒菜馆，60元，量大管饱，味道很家常，吃了三天的西北饮食来一餐家常菜真的很下饭。",
+        photos: [
+          "https://track-record-file-base.amap.com/6b2b0946909db3f50e239d8a2940303e/20260609-f61261131b753159d67502e2-7qUdHXO2XeM7c64v6WUI70.jpg",
+          "https://track-record-file-base.amap.com/334466b7964a1c7abd1abc4352b9d1a5/20260609-f61261131b753159d67502e2-AvI5NHFQ7Gg6swzPRdnNrK.jpg"
+        ]
+      },
+      {
+        name: "沙洲夜市",
+        desc: "网红漠北烤鱼，味道还行，略咸，就是48一条小贵。杏皮茶，12一杯，这个不错，爱喝，甜度适中。",
+        photos: [
+          "https://track-record-file-base.amap.com/98eff3554b20b5b07ec52db0eec6b529/20260609-f61261131b753159d67502e2-74yuRElq6IuA0IFgqJbhZs.jpg",
+          "https://track-record-file-base.amap.com/edd2fce4eecd71b78cb11c45f38cf965/20260609-f61261131b753159d67502e2-AnuSL5vmQ2s6JdOYNq0i5J.jpg"
+        ]
+      }
+    ],
+    hotel: "敦煌柚见酒店(敦煌夜市敦煌规局店)",
+    marker: [38.75, 93.39],
+    dayClass: "day-outbound",
+    extraMarkers: [[40.14, 94.66, "敦煌"]]
+  },
+  {
+    day: 5, date: "6.10", label: "深度游",
+    route: "敦煌（莫高窟 / 鸣沙山）",
+    type: "stay",
+    distance: "市内游览",
+    duration: "全天",
+    summary: "敦煌深度游玩，感受丝路文化",
+    spots: [
+      {
+        name: "莫高窟",
+        desc: "门票238/人。两场数字电影+讲解员带领随机讲解8个洞窟+参观9号洞窟（国内第五大佛像，室内第一）。深刻感受到沙漠中历史的厚重，通过莫高窟得以一窥丝绸之路在古代之繁荣。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/e13a9bfe4d789577755d0de97ea83c6e/20260612-f61261131b753159d67502e2-6QF9SUrgjgO9KMKM5AHuPX.jpg",
+          "https://track-record-file-base.amap.com/0e1efec714d4e9707c333fb1af973474/20260612-f61261131b753159d67502e2-9v39BccwCYi8V7flgzI5D9.jpg"
+        ]
+      },
+      {
+        name: "鸣沙山月牙泉",
+        desc: "门票110/人。爬鸣沙山看日落，赏月牙泉，还有直升飞机、越野车、骑骆驼、滑沙等项目。沙子确实好玩，没体验过沙漠的人初见就是有趣。滑沙40元不好玩，速度根本起不来。",
+        photos: [
+          "https://track-record-file-base.amap.com/339b37792993fbcb060f52f524b09d92/20260612-f61261131b753159d67502e2-ANJpvJo4Vqy9xlUA69vlRS.jpg",
+          "https://track-record-file-base.amap.com/c30bb92474918ca9c354ddc2d981a524/20260612-f61261131b753159d67502e2-5zU1icBkrqs6koQNUEoLK7.jpg",
+          "https://track-record-file-base.amap.com/feeace6b159a6a9103b982d7cefd186e/20260612-f61261131b753159d67502e2-8K6w359xmhl6rIPuLbUtGy.jpg"
+        ]
+      },
+      { name: "沙洲夜市", desc: "标准商业气息加持的旅游特供景点，不过吃的大部分都是西北特色。冰箱贴很便宜，十元3个，好评。",
+        photos: [
+          "https://track-record-file-base.amap.com/0f076f1c77cfa4f14fb46aa5e641b55d/20260612-f61261131b753159d67502e2-ACuwC8W05rM9fukOLSC5Kr.jpg",
+          "https://track-record-file-base.amap.com/f80e4d6de2b39d3c302f98475cdba82f/20260612-f61261131b753159d67502e2-MDva0MCcPn72oCIlGELvL.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "老字号江海早餐店",
+        desc: "小笼包12，肉夹馍10。小笼包能吃出来是手工包的，肉挺多。肉夹馍皮脆，肉多汁，配合沙葱一口下去香而不腻。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/62a058f71df80e9145078c7e9de8999f/20260612-f61261131b753159d67502e2-9lVqaolQ3Qb9H0fboym34T.jpg",
+          "https://track-record-file-base.amap.com/5bc1fec90d49b10a61485386e452944e/20260612-f61261131b753159d67502e2-8ypgJUqjD908Ds4WEdDGRW.jpg",
+          "https://track-record-file-base.amap.com/6f0ef83d30b84587661eb24ec2db96ae/20260612-f61261131b753159d67502e2-8pZmVlKXPEc6WZkKH6O9XV.jpg"
+        ]
+      },
+      {
+        name: "沙洲夜市（D4晚）",
+        desc: "网红漠北烤鱼，味道还行，略咸，48一条小贵。杏皮茶12一杯，甜度适中，不错。",
+        photos: [
+          "https://track-record-file-base.amap.com/98eff3554b20b5b07ec52db0eec6b529/20260609-f61261131b753159d67502e2-74yuRElq6IuA0IFgqJbhZs.jpg",
+          "https://track-record-file-base.amap.com/edd2fce4eecd71b78cb11c45f38cf965/20260609-f61261131b753159d67502e2-AnuSL5vmQ2s6JdOYNq0i5J.jpg"
+        ]
+      },
+      {
+        name: "老周烧烤店",
+        desc: "看沙子回来已经10点半了，酒店周边居民区附近的烧烤店。半斤羊排35，羊肉小串2元/串，牛肉小串3元/串，两人吃了75。烤的水平一般，但肉好吃。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/d6f6aaac2b72dd1748d773af2cdddc17/20260612-f61261131b753159d67502e2-6a3UdjqyHkY6bMmV6mdVvS.jpg",
+          "https://track-record-file-base.amap.com/2539a40cf71eaa081f4a3b4e9c50a01a/20260612-f61261131b753159d67502e2-4DWETJ9bHKVA4Vaz7a3zpr.jpg"
+        ]
+      }
+    ],
+    marker: [40.14, 94.66],
+    dayClass: "day-stay"
+  },
+  {
+    day: 6, date: "6.11", label: "东返",
+    route: "敦煌 → 嘉峪关 → 张掖",
+    type: "return",
+    distance: "约600km",
+    duration: "约7小时",
+    summary: "开始东返，沿河西走廊向东",
+    spots: [
+      {
+        name: "张掖七彩丹霞",
+        desc: "门票110/人含景交车。包含四个点的丹霞地貌，一路可以自行下车游览再上车前往下一站。七彩二字没有夸张，四个站中2和4更好看，但4人超级多。记得带水，景区里没有水卖。评价：顶尖。",
+        photos: [
+          "https://track-record-file-base.amap.com/632c09b7a2e7b0b030c588d81cfc49ed/20260612-f61261131b753159d67502e2-3KkWU68gWqY8nvUHzfimpU.jpg",
+          "https://track-record-file-base.amap.com/d9726f8266c6c0a66d3234c4e0d5df0b/20260612-f61261131b753159d67502e2-7Cu56JNi29J6TVLToY8AVN.jpg",
+          "https://track-record-file-base.amap.com/cfd7be13791df6b47d62f3ccd41d4178/20260612-f61261131b753159d67502e2-64vkE4erUG0AtEO30Hm8cE.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "小木屋私房菜(迎宾东路泰和大酒店店)",
+        desc: "路上堵车到嘉峪关市已经是14点。宫保鸡丁偏甜口配合花椒但好吃，麻婆豆腐没有太辣下饭，蛋花汤正常。三个菜71还吃的舒服。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/fd068426fedc96d83801ef07a0ff6393/20260612-f61261131b753159d67502e2-1xIQSddH2Al6BVcecIjFRO.jpg",
+          "https://track-record-file-base.amap.com/830fee03e4e9162f14373b896bd892d3/20260612-f61261131b753159d67502e2-8gqr55lrn3rAamo54sfiDy.jpg"
+        ]
+      },
+      {
+        name: "盈升麻辣烫(西辰尚品店)",
+        desc: "点了牛肉米线14和肉馅汤饺13。米线几片牛肉青菜，半天才端出来没感受到锅气。饺子是预制的，和思念一个味。评价：拉完了。",
+        photos: [
+          "https://track-record-file-base.amap.com/59799d705e9f4340853b343469e493fe/20260612-f61261131b753159d67502e2-9pzixT3KOxg72fIFLIcRIx.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭酒店(张掖市政府店)",
+    marker: [38.93, 100.45],
+    dayClass: "day-return",
+    extraMarkers: null
+  },
+  {
+    day: 7, date: "6.12", label: "东行",
+    route: "张掖 → 肃南 → 祁连县 → 西宁",
+    type: "return",
+    distance: "约400km",
+    duration: "约6小时",
+    summary: "走祁连9号公路，从丹霞到高山草甸、针叶林、雪山再到大草原",
+    spots: [
+      {
+        name: "祁连9号公路",
+        desc: "从甘肃肃南开往祁连县。一路从丹霞地貌到高山草甸、高山针叶林以及雪山，最后一路下坡到祁连大草原。风景的变化应接不暇。评价：夯。",
+        photos: [
+          "https://track-record-file-base.amap.com/25b637e52d5f562961b2abce0ef75880/20260612-f61261131b753159d67502e2-3ZP20XvuENu7raSO0gxHzL.jpg",
+          "https://track-record-file-base.amap.com/112f3cd06dab27e31a6522b6c6f2038b/20260612-f61261131b753159d67502e2-6hQbWyComMV8QRuACqFfmU.jpg",
+          "https://track-record-file-base.amap.com/ce9abcb83bd2d941dec0ec8930370a93/20260612-f61261131b753159d67502e2-58XElHXep3V8ijn6WzhG09.jpg",
+          "https://track-record-file-base.amap.com/937673ad46a7ed65ece3ecac79013d8f/20260612-f61261131b753159d67502e2-7lcv71YgMwP6C1yEuXcx4D.jpg",
+          "https://track-record-file-base.amap.com/796511e99b2f9ab6524bf0ae7812fd86/20260612-f61261131b753159d67502e2-xxPR2QLbFF5m39LdV0QoI.jpg",
+          "https://track-record-file-base.amap.com/c0ffaeb109c28d990b07c4b32f2aa39c/20260612-f61261131b753159d67502e2-8DHNc0Q91T89l5FH9im6s2.jpg",
+          "https://track-record-file-base.amap.com/9361d5b5cfa181c902e8439d3e589d56/20260612-f61261131b753159d67502e2-vufjAh0MS69m6htpqKFJq.jpg",
+          "https://track-record-file-base.amap.com/192210934a9337d7b5cce463c2f1401c/20260612-f61261131b753159d67502e2-7Wiit8dBfe7m3bC2LeWeE.jpg",
+          "https://track-record-file-base.amap.com/ffab0e68b9764cd0c0efd810ca8a24a7/20260612-f61261131b753159d67502e2-8OTeUNeGJ3t98XQh9d1wYJ.jpg"
+        ]
+      }
+    ],
+    foodDetails: [
+      {
+        name: "四川川菜馆",
+        desc: "一碗爆炒牦牛肉78，一碗酸辣土豆丝25，加餐具一共109。略贵，但是爆炒牦牛肉真的好吃，很嫩很入味，略咸但瑕不掩瑜。在3000多海拔的小乡镇上能吃到这一份炒菜，很满意。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/22c66bddd999fe8cfddbd42f9da8a49c/20260612-f61261131b753159d67502e2-9OOLxD1ezIjAwfNzg85LMi.jpg"
+        ]
+      },
+      {
+        name: "下南关街",
+        desc: "回民聚居区，有很多回民特色美食。买了半斤手抓羊肉，确实没有膻味，但也没有味道，吃不太习惯。再买了一些特产，还行吧。评价：NPC。",
+        photos: [
+          "https://track-record-file-base.amap.com/144cc855f65bc6a067152dbce22d25ef/20260612-f61261131b753159d67502e2-53oULeEsqvv7w1fQuYb5sA.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭酒店(西宁胜利路人民公园店)",
+    marker: [38.18, 100.25],
+    dayClass: "day-return",
+    extraMarkers: [[38.50, 99.60, "肃南"], [38.18, 100.25, "祁连县"]]
+  },
+  {
+    day: 8, date: "6.13", label: "返程",
+    route: "西宁 → 杭州",
+    type: "return",
+    distance: "飞行约2000km",
+    duration: "约3.5小时飞行",
+    summary: "环线结束，还车返程",
+    spots: [
+      { name: "西宁曹家堡机场", desc: "还车，办理登机" }
+    ],
+    foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
+    marker: [36.50, 102.80],
+    dayClass: "day-return",
+    extraMarkers: null
+  }
+];
+
+// ==================== MAP ====================
+const map = L.map('map', {
+  center: [38.0, 98.0],
+  zoom: 6,
+  zoomControl: false,
+  attributionControl: false,
+  minZoom: 5,
+  maxZoom: 7,
+  dragging: true,
+  touchZoom: false,
+  doubleClickZoom: false,
+  scrollWheelZoom: false,
+  boxZoom: false,
+  keyboard: false
+});
+
+// 高德地图瓦片（中文标注，国内访问稳定）
+L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+  subdomains: '1234',
+  maxZoom: 18,
+  attribution: ''
+}).addTo(map);
+
+// Responsive: recalculate bounds on resize
+function fitMapBounds() {
+  map.invalidateSize();
+  const allCoords = allRouteCoords;
+  const bounds = L.latLngBounds(allCoords);
+  map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
+}
+setTimeout(() => fitMapBounds(), 200);
+window.addEventListener('resize', fitMapBounds);
+
+// ==================== ROUTE ====================
+const allRouteCoords = [
+  [36.62, 101.77],  // 西宁
+  [36.90, 100.15],  // 青海湖
+  [37.37, 97.37],   // 德令哈
+  [36.92, 95.42],   // 察尔汗盐湖
+  [37.85, 95.52],   // 大柴旦
+  [38.75, 93.39],   // 冷湖
+  [40.14, 94.66],   // 敦煌
+  [38.93, 100.45],  // 张掖
+  [38.50, 99.60],   // 肃南
+  [38.18, 100.25],  // 祁连县
+  [36.62, 101.77],  // 西宁（环线闭合）
+];
+
+const outboundCoords = allRouteCoords.slice(0, 7);
+const returnCoords = allRouteCoords.slice(6, 11);
+
+L.polyline(outboundCoords, {
+  color: '#e74c3c', weight: 4, opacity: 0.85, smoothFactor: 1
+}).addTo(map);
+
+L.polyline(returnCoords, {
+  color: '#3498db', weight: 4, opacity: 0.85, smoothFactor: 1
+}).addTo(map);
+
+// ==================== MARKERS ====================
+const markers = [];
+const markerGroup = L.layerGroup().addTo(map);
+
+tripData.forEach((day, index) => {
+  const [lat, lon] = day.marker;
+  const icon = L.divIcon({
+    className: '',
+    html: `<div class="custom-marker ${day.dayClass}">D${day.day}</div>`,
+    iconSize: [36, 36],
+    iconAnchor: [18, 18]
+  });
+  const marker = L.marker([lat, lon], { icon }).addTo(markerGroup);
+  marker._dayIndex = index;
+  marker.on('click', () => openPanel(index));
+  markers.push(marker);
+
+  if (day.extraMarkers) {
+    day.extraMarkers.forEach(([elat, elon, ename]) => {
+      const eicon = L.divIcon({
+        className: '',
+        html: `<div style="width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>`,
+        iconSize: [14, 14], iconAnchor: [7, 7]
+      });
+      const em = L.marker([elat, elon], { icon: eicon }).addTo(markerGroup);
+      em.bindTooltip(ename, { direction: 'top', offset: [0, -8],
+        className: 'custom-tooltip' });
+    });
+  }
+});
+
+// D1/D8 虚线连接西宁
+const xining = [36.62, 101.77];
+
+// D1 起点（东南方）→ 西宁（橙色虚线）
+L.polyline([[35.60, 102.80], xining], {
+  color: '#f39c12', weight: 2.5, opacity: 0.6, dashArray: '6,4'
+}).addTo(markerGroup);
+
+// D8 终点（东南方）→ 西宁（蓝色虚线）
+L.polyline([[37.20, 102.60], xining], {
+  color: '#3498db', weight: 2.5, opacity: 0.6, dashArray: '6,4'
+}).addTo(markerGroup);
+
+// 西宁中心点标记
+L.marker(xining, {
+  icon: L.divIcon({
+    className: '', iconSize: [12, 12], iconAnchor: [6, 6],
+    html: `<div style="width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3);"></div>`
+  })
+}).addTo(markerGroup).bindTooltip('西宁', { direction: 'right', offset: [8, 0], className: 'custom-tooltip' });
+
+// ==================== PANEL ====================
+let currentDay = -1;
+const panel = document.getElementById('dayPanel');
+const overlay = document.getElementById('overlay');
+const panelDayBadge = document.getElementById('panelDayBadge');
+const panelDate = document.getElementById('panelDate');
+const panelBody = document.getElementById('panelBody');
+
+function openPanel(dayIndex) {
+  currentDay = dayIndex;
+  const day = tripData[dayIndex];
+  panelDayBadge.textContent = 'D' + day.day;
+  panelDate.textContent = day.date + ' | ' + day.label;
+  panelDayBadge.style.background = day.type === 'return' ? '#3498db' :
+                                     day.type === 'stay' ? '#f39c12' : '#e74c3c';
+  panelDayBadge.style.color = '#fff';
+
+  let html = '';
+
+  // Route info
+  html += `<div class="panel-section">
+    <div class="panel-section-title"><i class="fa-solid fa-route"></i> 行程概览</div>
+    <div class="route-info">
+      <div class="route-text">${day.route}</div>
+      <div class="route-meta">
+        <span><i class="fa-solid fa-gauge-high"></i> ${day.distance}</span>
+        <span><i class="fa-solid fa-hourglass-half"></i> ${day.duration}</span>
+      </div>
+      <div style="margin-top:10px;font-size:13px;color:#7f8c8d;">${day.summary}</div>
+    </div>
+  </div>`;
+
+  // Scenic spots with photos
+  html += `<div class="panel-section">
+    <div class="panel-section-title"><i class="fa-solid fa-map-location-dot"></i> 景点</div>
+    <div class="spot-list">`;
+  day.spots.forEach(s => {
+    html += `<div class="spot-card">
+      <div class="spot-card-header">
+        <div class="spot-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+        <div>
+          <div class="spot-name">${s.name}</div>
+          <div class="spot-desc">${s.desc}</div>
+        </div>
+      </div>`;
+    if (s.photos && s.photos.length > 0) {
+      html += `<div class="spot-photos">`;
+      s.photos.forEach(url => {
+        html += `<img src="${url}" loading="lazy" alt="${s.name}" onclick="window.open('${url}', '_blank')" onerror="this.style.display='none'">`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+
+  // Food
+  if (day.foodDetails && day.foodDetails.length > 0) {
+    html += `<div class="panel-section">
+      <div class="panel-section-title"><i class="fa-solid fa-utensils"></i> 美食记录</div>
+      <div class="spot-list">`;
+    day.foodDetails.forEach(fd => {
+      html += `<div class="spot-card">
+        <div class="spot-card-header">
+          <div class="spot-icon" style="background:#fff7e6;"><i class="fa-solid fa-bowl-food" style="color:#d48806;"></i></div>
+          <div>
+            <div class="spot-name">${fd.name}</div>
+            <div class="spot-desc">${fd.desc}</div>
+          </div>
+        </div>`;
+      if (fd.photos && fd.photos.length > 0) {
+        html += `<div class="spot-photos">`;
+        fd.photos.forEach(url => {
+          html += `<img src="${url}" loading="lazy" alt="${fd.name}" onclick="window.open('${url}', '_blank')" onerror="this.style.display='none'">`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+    });
+    html += `</div></div>`;
+  } else if (day.foods && day.foods.length > 0) {
+    html += `<div class="panel-section">
+      <div class="panel-section-title"><i class="fa-solid fa-utensils"></i> 美食推荐</div>
+      <div class="food-list">`;
+    day.foods.forEach(f => {
+      html += `<span class="food-tag">${f}</span>`;
+    });
+    html += `</div></div>`;
+  }
+
+  // Hotel
+  if (day.hotel) {
+    html += `<div class="panel-section">
+      <div class="panel-section-title"><i class="fa-solid fa-bed"></i> 住宿</div>
+      <div class="spot-card">
+        <div class="spot-card-header">
+          <div class="spot-icon" style="background:#e8f4fd;"><i class="fa-solid fa-hotel" style="color:#3498db;"></i></div>
+          <div>
+            <div class="spot-desc">${day.hotel}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  panelBody.innerHTML = html;
+  panel.classList.add('open');
+  overlay.classList.add('visible');
+  document.getElementById('mapLegend').style.display = 'none';
+
+  // Recalculate map bounds after panel opens (container width changed)
+  setTimeout(() => fitMapBounds(), 50);
+
+  updateDayNav();
+}
+
+function closePanel() {
+  panel.classList.remove('open');
+  overlay.classList.remove('visible');
+  document.getElementById('mapLegend').style.display = '';
+  currentDay = -1;
+  updateDayNav();
+  setTimeout(() => fitMapBounds(), 50);
+}
+
+function navigateDay(dir) {
+  const newIdx = currentDay + dir;
+  if (newIdx >= 0 && newIdx < tripData.length) {
+    openPanel(newIdx);
+  }
+}
+
+// ==================== HEADER DAY NAV ====================
+function updateDayNav() {
+  const nav = document.getElementById('dayNav');
+  let html = '';
+  tripData.forEach((day, i) => {
+    const active = i === currentDay ? ' active' : '';
+    const label = 'D' + day.day;
+    html += `<button class="day-nav-btn${active}" onclick="openPanel(${i})">${label}</button>`;
+  });
+  nav.innerHTML = html;
+}
+
+updateDayNav();
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePanel();
+  if (e.key === 'ArrowRight' && currentDay >= 0) navigateDay(1);
+  if (e.key === 'ArrowLeft' && currentDay >= 0) navigateDay(-1);
+});
+
+overlay.addEventListener('click', closePanel);
+
+// Tooltip style
+const style = document.createElement('style');
+style.textContent = `
+.leaflet-tooltip.custom-tooltip {
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  border-radius: 6px;
+  color: #333;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.leaflet-tooltip.custom-tooltip::before { border-top-color: #e8ecf1; }
+`;
+document.head.appendChild(style);
+
+console.log('青甘大环线行程网页已就绪！');
+</script>
+</body>
+</html>
