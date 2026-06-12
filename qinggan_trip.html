@@ -720,39 +720,67 @@ const tripData = [
       }
     ],
     hotel: "汉庭酒店(张掖市政府店)",
-    marker: [39.77, 98.29],
+    marker: [38.93, 100.45],
     dayClass: "day-return",
-    extraMarkers: [[38.93, 100.45, "张掖"]]
+    extraMarkers: null
   },
   {
     day: 7, date: "6.12", label: "东行",
-    route: "张掖 → 门源",
+    route: "张掖 → 肃南 → 祁连县 → 西宁",
     type: "return",
-    distance: "约250km",
-    duration: "约4小时",
-    summary: "沿祁连山东行，穿越最美草原",
+    distance: "约400km",
+    duration: "约6小时",
+    summary: "走祁连9号公路，从丹霞到高山草甸、针叶林、雪山再到大草原",
     spots: [
-      { name: "祁连山草原", desc: "中国最美六大草原之一" },
-      { name: "门源油菜花海", desc: "万亩油菜花，7月最佳观赏期" },
-      { name: "岗什卡雪峰", desc: "祁连山脉东段最高峰" }
+      {
+        name: "祁连9号公路",
+        desc: "从甘肃肃南开往祁连县。一路从丹霞地貌到高山草甸、高山针叶林以及雪山，最后一路下坡到祁连大草原。风景的变化应接不暇。评价：夯。",
+        photos: [
+          "https://track-record-file-base.amap.com/25b637e52d5f562961b2abce0ef75880/20260612-f61261131b753159d67502e2-3ZP20XvuENu7raSO0gxHzL.jpg",
+          "https://track-record-file-base.amap.com/112f3cd06dab27e31a6522b6c6f2038b/20260612-f61261131b753159d67502e2-6hQbWyComMV8QRuACqFfmU.jpg",
+          "https://track-record-file-base.amap.com/ce9abcb83bd2d941dec0ec8930370a93/20260612-f61261131b753159d67502e2-58XElHXep3V8ijn6WzhG09.jpg",
+          "https://track-record-file-base.amap.com/937673ad46a7ed65ece3ecac79013d8f/20260612-f61261131b753159d67502e2-7lcv71YgMwP6C1yEuXcx4D.jpg",
+          "https://track-record-file-base.amap.com/796511e99b2f9ab6524bf0ae7812fd86/20260612-f61261131b753159d67502e2-xxPR2QLbFF5m39LdV0QoI.jpg",
+          "https://track-record-file-base.amap.com/c0ffaeb109c28d990b07c4b32f2aa39c/20260612-f61261131b753159d67502e2-8DHNc0Q91T89l5FH9im6s2.jpg",
+          "https://track-record-file-base.amap.com/9361d5b5cfa181c902e8439d3e589d56/20260612-f61261131b753159d67502e2-vufjAh0MS69m6htpqKFJq.jpg",
+          "https://track-record-file-base.amap.com/192210934a9337d7b5cce463c2f1401c/20260612-f61261131b753159d67502e2-7Wiit8dBfe7m3bC2LeWeE.jpg",
+          "https://track-record-file-base.amap.com/ffab0e68b9764cd0c0efd810ca8a24a7/20260612-f61261131b753159d67502e2-8OTeUNeGJ3t98XQh9d1wYJ.jpg"
+        ]
+      }
     ],
-    foods: ["门源奶皮", "青稞炒面", "牦牛肉干"],
-    marker: [37.45, 101.62],
-    dayClass: "day-return"
+    foodDetails: [
+      {
+        name: "四川川菜馆",
+        desc: "一碗爆炒牦牛肉78，一碗酸辣土豆丝25，加餐具一共109。略贵，但是爆炒牦牛肉真的好吃，很嫩很入味，略咸但瑕不掩瑜。在3000多海拔的小乡镇上能吃到这一份炒菜，很满意。评价：人上人。",
+        photos: [
+          "https://track-record-file-base.amap.com/22c66bddd999fe8cfddbd42f9da8a49c/20260612-f61261131b753159d67502e2-9OOLxD1ezIjAwfNzg85LMi.jpg"
+        ]
+      },
+      {
+        name: "下南关街",
+        desc: "回民聚居区，有很多回民特色美食。买了半斤手抓羊肉，确实没有膻味，但也没有味道，吃不太习惯。再买了一些特产，还行吧。评价：NPC。",
+        photos: [
+          "https://track-record-file-base.amap.com/144cc855f65bc6a067152dbce22d25ef/20260612-f61261131b753159d67502e2-53oULeEsqvv7w1fQuYb5sA.jpg"
+        ]
+      }
+    ],
+    hotel: "汉庭酒店(西宁胜利路人民公园店)",
+    marker: [38.18, 100.25],
+    dayClass: "day-return",
+    extraMarkers: [[38.50, 99.60, "肃南"], [38.18, 100.25, "祁连县"]]
   },
   {
     day: 8, date: "6.13", label: "返程",
-    route: "门源 → 西宁 → 杭州",
+    route: "西宁 → 杭州",
     type: "return",
-    distance: "约200km + 飞行",
-    duration: "约3小时车程 + 3.5小时飞行",
+    distance: "飞行约2000km",
+    duration: "约3.5小时飞行",
     summary: "环线结束，还车返程",
     spots: [
-      { name: "达坂山观景台", desc: "俯瞰门源花海全景" },
-      { name: "西宁还车", desc: "机场还车，办理登机" }
+      { name: "西宁曹家堡机场", desc: "还车，办理登机" }
     ],
     foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
-    marker: [37.20, 102.60],
+    marker: [36.50, 102.80],
     dayClass: "day-return",
     extraMarkers: null
   }
@@ -800,9 +828,9 @@ const allRouteCoords = [
   [37.85, 95.52],   // 大柴旦
   [38.75, 93.39],   // 冷湖
   [40.14, 94.66],   // 敦煌
-  [39.77, 98.29],   // 嘉峪关
   [38.93, 100.45],  // 张掖
-  [37.45, 101.62],  // 门源
+  [38.50, 99.60],   // 肃南
+  [38.18, 100.25],  // 祁连县
   [36.62, 101.77],  // 西宁（环线闭合）
 ];
 
