@@ -782,13 +782,31 @@ const tripData = [
     day: 8, date: "6.13", label: "返程",
     route: "西宁 → 杭州",
     type: "return",
-    distance: "飞行约2000km",
-    duration: "约3.5小时飞行",
-    summary: "环线结束，还车返程",
+    distance: "西宁市内 + 飞行",
+    duration: "全天 + 晚班机",
+    summary: "上午青海省博物馆，下午买特产，机场还车返程。租车8天总花费3351元。",
     spots: [
-      { name: "西宁曹家堡机场", desc: "还车，办理登机" }
+      {
+        name: "青海省博物馆",
+        desc: "全程跟着蓝马甲志愿者阿姨的讲解，了解青海省的人文历史发展。全程2个小时，一直听下来很精彩。评价：人上人，馆藏相对其他省博略显逊色，但是优秀的讲解很加分。",
+        photos: [
+          "https://track-record-file-base.amap.com/f71b8836ac387ed0e9d9b944cd5c0986/20260613-f61261131b753159d67502e2-5hWSVh6YxHXAeuvA1ZCfcb.jpg",
+          "https://track-record-file-base.amap.com/fe3cd97ab91f04819f079cc628e5814a/20260613-f61261131b753159d67502e2-8vygCDaJgI08wMEf1Wc8qF.jpg"
+        ]
+      },
+      {
+        name: "一嗨租车(西宁曹家堡机场店)",
+        desc: "第一次租车，全程没有遇到任何问题。还车很顺利，师傅检查了一下油表，大致看了一下外观就好了。虽然没有磕碰。租车8天：租车费1747含保险 + ETC 700 + 油费904，全程行驶将近2800公里，合计3351元。",
+        photos: []
+      }
     ],
-    foods: ["最后一顿手抓羊肉", "青海老酸奶（带走）"],
+    foodDetails: [
+      {
+        name: "青予礼鲜烤牦牛肉干",
+        desc: "回程最后一站，买一点特产。这家店价格还行，买了网上都推荐的可可西里牦牛肉。牦牛肉是真贵啊，但是来都来了，主打一个不空手。",
+        photos: []
+      }
+    ],
     marker: [36.50, 102.80],
     dayClass: "day-return",
     extraMarkers: null
